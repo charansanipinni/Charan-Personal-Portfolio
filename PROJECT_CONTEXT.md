@@ -26,7 +26,7 @@ The badge supports two-axis pointer dragging on mouse and touch, a stretching te
 - Hidden Muses: supplied daily story discovery architecture with history loading, exclusion lists, AI research, email digest formatting, and no-repeat logging.
 - Tatsyana Wade collaboration: supplied website collaboration context and recommendation. Travel coaching and safety website at https://tatsyana.store.
 - The project SVGs are illustrations. Workflow walkthroughs are demonstrations of architecture, without live integrations or execution claims.
-- Contact and social links are recorded in CONTENT_SOURCES.md and dist/index.html. Preserve those exact destinations unless Charan supplies replacements.
+- Contact and social links are recorded in CONTENT_SOURCES.md and `src/Layout.jsx`. Preserve those exact destinations unless Charan supplies replacements.
 
 Do not invent metrics, clients, accomplishments, certifications, executions, or testimonials. Consult CONTENT_SOURCES.md for provenance and verification limits.
 
@@ -44,14 +44,16 @@ The inquiry form has no backend. It prepares text for a visitor-controlled hando
 
 ## Technical map
 
-- dist/index.html: source HTML, metadata, section content, inquiry dialog.
-- dist/styles.css: base design and responsive layout.
-- dist/script.js: navigation, filtering, project case studies, dialogs.
-- dist/experience.css and dist/experience.js: walkthrough, inquiry handoffs, reading progress, badge interaction, and design refinements.
-- dist/assets: supplied portrait, original workflow artwork, local fonts and licenses.
-- npm.cmd run dev: Windows local preview at http://127.0.0.1:4173.
-- npm.cmd run check: syntax, assets, navigation, content, and inquiry/walkthrough checks.
-- npm.cmd run build: static source and interaction validation; dist is the deployable output.
+- `index.html`: document metadata and React mount point.
+- `src/Layout.jsx`: page structure and event handlers.
+- `src/App.jsx`: state, case study and inquiry dialogs, reading progress, and badge interaction.
+- `src/data.js`: supplied project descriptions and workflow examples.
+- `src/styles.css` and `src/experience.css`: visual design and responsive layout.
+- `public/assets/`: supplied portrait, workflow artwork, website recordings, fonts, and licenses.
+- `npm run dev`: local Vite preview. Use `npm.cmd` on Windows if PowerShell blocks `npm.ps1`.
+- `npm run check`: production build, rendered output checks, and interaction checks.
+- `npm run build`: creates the deployable `dist/` directory for Vercel.
+- `vercel.json`: selects Vite and its `dist/` output directory.
 - .openai/hosting.json retains the existing Sites project identity. Preserve its project_id and current audience.
 
 ## Continuing the project
