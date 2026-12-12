@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#eef1f4" />
+    <meta name="theme-color" content="#e6ecea" />
     <title>Charan Sanipinni — AI Automation &amp; Websites</title>
     <meta name="description" content="Charan Sanipinni builds AI automations with n8n and OpenAI, and websites that turn visitors into conversations. See the work and start a project." />
     <link rel="canonical" href="https://charan-personal-portfolio-three.vercel.app/" />
@@ -19,9 +19,18 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://charan-personal-portfolio-three.vercel.app/assets/og-image.jpg" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/charan-portrait.webp" as="image" type="image/webp" />
-    <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('can-reveal');</script>
+    <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" type="image/webp" href="/assets/photos/charan-cutout.webp" imagesrcset="/assets/photos/charan-cutout-640.webp 640w, /assets/photos/charan-cutout.webp 1100w" imagesizes="(max-width: 700px) 96vw, 62vh" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('can-animate');
+        // If the app never starts, show everything rather than leave content hidden.
+        setTimeout(function () { if (!root.classList.contains('app-ready')) root.classList.remove('can-animate'); }, 5000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

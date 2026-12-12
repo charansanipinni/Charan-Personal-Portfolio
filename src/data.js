@@ -96,3 +96,14 @@ export const socials = [
   ['X', 'https://x.com/CharanSanipinni'],
   ['Facebook', 'https://www.facebook.com/GrowWithCharan']
 ];
+
+// Charan's own photos, cropped and compressed in public/assets/photos.
+export const gallery = [
+  { src: 'pier-golden.webp', w: 1600, h: 720, shape: 'wide', alt: 'Charan on the cliffs at golden hour, looking out at an old pier over a turquoise sea' },
+  { src: 'rock-sit.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan sitting on rust-coloured rocks above the sea, looking towards the pier' },
+  { src: 'sea-stand.webp', w: 760, h: 1140, shape: 'tall', alt: 'Charan standing at the edge of a sea wall with turquoise water behind him' },
+  { src: 'pier-look.webp', w: 1600, h: 720, shape: 'wide', alt: 'Charan sitting on the rocks and looking back over his shoulder, with the pier behind' },
+  { src: 'golden-back.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan seen from behind, watching the pier under a golden evening sky' },
+  { src: 'road-walk.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan in a denim shirt walking down a tree-lined road' },
+  { src: 'sea-back.webp', w: 760, h: 1140, shape: 'tall', alt: 'Charan seen from behind, hands on hips, facing the open sea' }
+];

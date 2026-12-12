@@ -36,3 +36,10 @@ On 23 November 2026, `npm run check` passed locally. A local Vite server returne
 ## Redesign — 12 December 2026
 
 See the matching section in PROJECT_CONTEXT.md. `npm run check` passed after the redesign. Desktop (1440 px) and mobile (375 px) layouts, the workflow walkthrough, case-study dialogs, the inquiry dialog and the mobile menu were checked in a browser.
+
+## Cinematic redesign — 12 December 2026
+
+- Hero: giant name behind a cut-out portrait (`public/assets/photos/charan-cutout*.webp`).
+- Motion: `src/motion.js` (GSAP ScrollTrigger + Lenis, lazy-loaded, skipped for reduced motion).
+- Photos: `public/assets/photos/`, listed in `gallery` in `src/data.js`.
+- Fonts: `bricolage.woff2` and `instrument-sans.woff2` (OFL licences alongside).

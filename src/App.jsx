@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Layout from './Layout.jsx';
 import { contact, projects } from './data.js';
+import { initMotion, motion } from './motion.js';
 import './styles.css';
 
 const initialStatus = 'Nothing is sent until you choose email, WhatsApp or copy.';
 
-function usePageEffects(setMenuOpen, setScrolled) {
+function usePageEffects(setMenuOpen, setHeaderState) {
   useEffect(() => {
     const onKey = event => { if (event.key === 'Escape') setMenuOpen(false); };
     const wide = window.matchMedia('(min-width: 861px)');
@@ -13,18 +14,32 @@ function usePageEffects(setMenuOpen, setScrolled) {
     document.addEventListener('keydown', onKey);
     wide.addEventListener?.('change', onWide);
 
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Header: transparent at the top, hides while scrolling down, returns when scrolling up.
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHeaderState(y < 40 ? 'is-top' : y > last + 4 && y > 400 ? 'is-hidden' : y < last - 4 ? 'is-scrolled' : undefined);
+      last = y;
+    };
+    const update = () => { const y = window.scrollY; if (y < 40) setHeaderState('is-top'); onScroll(); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    update();
 
+    document.documentElement.classList.add('app-ready');
     // Reveal content as it enters the viewport. Without IntersectionObserver everything stays visible.
     let observer;
+    let stopMotion = () => {};
+    let cancelled = false;
     if ('IntersectionObserver' in window) {
-      document.documentElement.classList.add('can-reveal');
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-in'); observer.unobserve(entry.target); }
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+      document.querySelectorAll('.reveal, .display, .contact-title').forEach(element => observer.observe(element));
+
+      // Smooth scrolling and scroll-linked effects load after first paint, only when motion is welcome.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        initMotion().then(stop => { if (cancelled) stop(); else stopMotion = stop; }).catch(() => {});
+      }
     }
 
     // "View project" label that follows the pointer over project images.
@@ -39,20 +54,22 @@ function usePageEffects(setMenuOpen, setScrolled) {
     document.addEventListener('pointermove', onMove, { passive: true });
 
     return () => {
+      cancelled = true;
       document.removeEventListener('keydown', onKey);
       wide.removeEventListener?.('change', onWide);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointermove', onMove);
       observer?.disconnect();
+      stopMotion();
     };
-  }, [setMenuOpen, setScrolled]);
+  }, [setMenuOpen, setHeaderState]);
 }
 
 function useModal(ref, open) {
   useEffect(() => {
     const dialog = ref.current;
-    if (open && !dialog.open) { dialog.showModal(); dialog.scrollTop = 0; }
-    else if (!open && dialog.open) dialog.close();
+    if (open && !dialog.open) { dialog.showModal(); dialog.scrollTop = 0; motion.lenis?.stop(); }
+    else if (!open) { if (dialog.open) dialog.close(); if (!document.querySelector('dialog[open]')) motion.lenis?.start(); }
   }, [ref, open]);
 }
 
@@ -62,7 +79,7 @@ function ProjectDialog({ projectId, onClose, onInquiry }) {
   useModal(dialog, Boolean(project));
   useEffect(() => { if (projectId && dialog.current) dialog.current.scrollTop = 0; }, [projectId]);
   const close = () => { dialog.current.querySelectorAll('video').forEach(video => video.pause()); onClose(); };
-  return <dialog ref={dialog} className="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" onClose={close} onClick={event => { if (event.target === dialog.current) close(); }}>
+  return <dialog ref={dialog} className="project-dialog" id="project-dialog" data-lenis-prevent="" aria-labelledby="project-dialog-title" onClose={close} onClick={event => { if (event.target === dialog.current) close(); }}>
     <button className="dialog-close" aria-label="Close project details" onClick={close}><span aria-hidden="true" /></button>
     {project && <div className="project-detail">
       <div className="detail-media">
@@ -133,7 +150,7 @@ function InquiryDialog({ service, onClose }) {
     window.open(`${contact.whatsapp}?text=${encodeURIComponent(draft.body)}`, '_blank', 'noopener,noreferrer');
     setStatus('Opening WhatsApp with your message. Check it and press send.');
   };
-  return <dialog ref={dialog} className="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-title" onClose={close} onClick={event => { if (event.target === dialog.current) close(); }}>
+  return <dialog ref={dialog} className="inquiry-dialog" id="inquiry-dialog" data-lenis-prevent="" aria-labelledby="inquiry-title" onClose={close} onClick={event => { if (event.target === dialog.current) close(); }}>
     <button className="dialog-close" aria-label="Close project inquiry" onClick={close}><span aria-hidden="true" /></button>
     <h2 id="inquiry-title">Start a project</h2>
     <p className="inquiry-intro">A few lines is plenty. I’ll reply with questions or ideas.</p>
@@ -157,13 +174,16 @@ function InquiryDialog({ service, onClose }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [headerState, setHeaderStateRaw] = useState('is-top');
+  const setHeaderState = useCallback(next => { if (next) setHeaderStateRaw(next); }, []);
   const [filter, setFilter] = useState('all');
   const [flow, setFlow] = useState('content');
   const [step, setStep] = useState(0);
   const [projectId, setProjectId] = useState(null);
   const [inquiryService, setInquiryService] = useState(null);
-  usePageEffects(setMenuOpen, setScrolled);
+  usePageEffects(setMenuOpen, setHeaderState);
+  useEffect(() => { motion.refreshStack(); }, [filter]);
+  useEffect(() => { document.documentElement.classList.toggle('menu-is-open', menuOpen); if (menuOpen) motion.lenis?.stop(); else motion.lenis?.start(); }, [menuOpen]);
   const openInquiry = service => { setMenuOpen(false); setInquiryService(service || 'AI automation'); };
   const handleMainClick = event => {
     const project = event.target.closest('[data-project]');
@@ -172,7 +192,7 @@ export default function App() {
     if (inquiry) openInquiry(inquiry.dataset.service);
   };
   return <>
-    <Layout menuOpen={menuOpen} setMenuOpen={setMenuOpen} scrolled={scrolled} filter={filter} setFilter={setFilter} flow={flow} setFlow={setFlow} step={step} setStep={setStep} handleMainClick={handleMainClick} />
+    <Layout menuOpen={menuOpen} setMenuOpen={setMenuOpen} headerState={headerState} filter={filter} setFilter={setFilter} flow={flow} setFlow={setFlow} step={step} setStep={setStep} handleMainClick={handleMainClick} />
     <ProjectDialog projectId={projectId} onClose={() => setProjectId(null)} onInquiry={openInquiry} />
     <InquiryDialog service={inquiryService} onClose={() => setInquiryService(null)} />
   </>;

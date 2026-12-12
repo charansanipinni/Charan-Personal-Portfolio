@@ -42,7 +42,7 @@ for (const element of document.querySelectorAll('[src^="/assets/"], [href^="/ass
   const assetPath = element.getAttribute('src') ?? element.getAttribute('href');
   await access(resolve(output, assetPath.slice(1)));
 }
-for (const asset of ['inter.woff2', 'charan-portrait.webp', 'og-image.jpg', 'content-engine-workflow.jpg', 'youtube-workflow-original.jpeg', 'hidden-muses-original.jpeg', 'tatsyana-feedback.webp', 'scitisense-walkthrough.mp4', 'akbar-walkthrough.mp4']) {
+for (const asset of ['bricolage.woff2', 'instrument-sans.woff2', 'photos/charan-cutout.webp', 'photos/charan-cutout-640.webp', 'photos/studio-bw.webp', 'photos/pier-golden.webp', 'og-image.jpg', 'content-engine-workflow.jpg', 'youtube-workflow-original.jpeg', 'hidden-muses-original.jpeg', 'tatsyana-feedback.webp', 'scitisense-walkthrough.mp4', 'akbar-walkthrough.mp4']) {
   await access(resolve(output, 'assets', asset));
 }
 console.log(`Verified React output, ${ids.length} unique IDs, section links, four projects, workflow controls, and portfolio assets in dist/.`);
