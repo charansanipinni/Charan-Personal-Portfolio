@@ -1,4 +1,4 @@
-import { contact, flows, gallery, projects, socials } from './data.js';
+import { contact, flows, projects, socials } from './data.js';
 
 const ExternalIcon = () => <svg className="icon-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" /></svg>;
 const Arrow = () => <svg className="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
@@ -96,20 +96,38 @@ export default function Layout({ menuOpen, setMenuOpen, headerState, filter, set
         <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'project' : 'projects'} shown.`}</p>
       </section>
 
-      <section className="lab" aria-labelledby="lab-title">
+      <section className="lab" id="automation" aria-labelledby="lab-title">
         <div className="container">
           <div className="section-head">
-            <div><h2 id="lab-title" className="display"><Mask>How an automation works</Mask></h2><p className="section-intro reveal">Pick a workflow and follow it from start to finish. These are illustrated walkthroughs of the real n8n workflows above.</p></div>
+            <div>
+              <h2 id="lab-title" className="display"><Mask>What an automation</Mask><Mask>actually does</Mask></h2>
+              <p className="section-intro reveal">An automation is a short chain of steps that runs on its own, every time, without anyone pressing a button. Here are two I built, explained in plain words.</p>
+            </div>
             <div className="flow-picker reveal" role="group" aria-label="Choose a workflow">
               {Object.entries(flows).map(([key, value]) => <button key={key} data-flow={key} aria-pressed={flow === key} onClick={() => { setFlow(key); setStep(0); }}>{value.name}</button>)}
             </div>
           </div>
-          <div className="track reveal" role="group" aria-label="Workflow steps" style={{ '--progress': step / 3 }}>
-            <span className="track-line" aria-hidden="true"><span /></span>
-            {current.steps.map((item, i) => <button key={item.node} className="track-node" data-flow-step={i} aria-pressed={step === i} aria-controls="flow-result" onClick={() => setStep(i)}>
-              <span className="track-dot" aria-hidden="true" /><span className="track-name">{item.node}</span><span className="track-step">Step {i + 1}</span>
-            </button>)}
+
+          <div className="flow-story reveal">
+            <p className="flow-summary" key={`summary-${flow}`}>{current.summary}</p>
+            <div className="flow-compare" key={`compare-${flow}`}>
+              <div className="compare compare-before"><h3>Without it</h3><p>{current.before}</p></div>
+              <div className="compare compare-after"><h3>With it</h3><p>{current.after}</p></div>
+            </div>
           </div>
+
+          <h3 className="flow-steps-title reveal">The four steps, in order</h3>
+          <ol className="flow-steps reveal" style={{ '--progress': step / 3 }}>
+            {current.steps.map((item, i) => <li key={`${flow}-${i}`} className={i < step ? 'is-done' : undefined}>
+              <button className="flow-step" data-flow-step={i} aria-pressed={step === i} aria-controls="flow-result" onClick={() => setStep(i)}>
+                <span className="flow-step-n" aria-hidden="true">{i + 1}</span>
+                <span className="flow-step-kind">{item.kind}</span>
+                <span className="flow-step-title">{item.title}</span>
+                <span className="flow-step-app">{item.node}</span>
+              </button>
+            </li>)}
+          </ol>
+
           <div className="flow-result reveal" id="flow-result">
             <div className="flow-copy" aria-live="polite" aria-atomic="true" key={`${flow}-${step}`}>
               <p className="flow-count" id="flow-count">{`0${step + 1} / 04`}</p>
@@ -117,27 +135,13 @@ export default function Layout({ menuOpen, setMenuOpen, headerState, filter, set
               <p>{active.body}</p>
             </div>
             <div className="flow-side" key={`side-${flow}-${step}`}>
-              <div className="flow-output"><span>Output</span><strong>{active.output}</strong></div>
-              <p className="flow-tip">{active.tip}</p>
+              <div className="flow-output"><span>What comes out</span><strong>{active.output}</strong></div>
+              <p className="flow-tip"><strong>Why it helps:</strong> {active.tip}</p>
               <button className="button button-light" id="flow-next" onClick={() => setStep(value => (value + 1) % 4)}>{step === 3 ? 'Start again' : 'Next step'}<Arrow /></button>
             </div>
           </div>
         </div>
       </section>
-
-      <div className="gallery-wrap">
-        <section className="gallery" aria-labelledby="gallery-heading">
-          <div className="gallery-track">
-            <div className="gallery-intro">
-              <h2 id="gallery-heading" className="display"><Mask>Away from</Mask><Mask>the screen</Mask></h2>
-              <p>Sea air, long walks and a camera roll full of horizons. This is the person you’ll be working with.</p>
-            </div>
-            {gallery.map(photo => <figure key={photo.src} className={`shot shot-${photo.shape}`}>
-              <img src={`/assets/photos/${photo.src}`} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" decoding="async" />
-            </figure>)}
-          </div>
-        </section>
-      </div>
 
       <section className="section container" id="services" aria-labelledby="services-heading">
         <div className="section-head"><div><h2 id="services-heading" className="display"><Mask>What I can help with</Mask></h2><p className="section-intro reveal">Most projects start small: one workflow, one landing page, or one content system. We can grow it from there.</p></div></div>

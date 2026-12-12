@@ -16,7 +16,6 @@ export async function initMotion() {
   gsap.ticker.lagSmoothing(0);
   motion.lenis = lenis;
 
-  const mm = gsap.matchMedia();
   const ctx = gsap.context(() => {
     // Hero: the name sinks behind the portrait while the photo drifts up and the side copy fades.
     gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
@@ -49,21 +48,6 @@ export async function initMotion() {
     gsap.from('.footer-word .ch', {
       yPercent: 100, ease: 'power4.out', duration: 1.1, stagger: 0.05,
       scrollTrigger: { trigger: '.footer-word', start: 'top 98%' }
-    });
-
-    // Gallery: pinned and scrolled sideways on larger screens; swipeable on phones.
-    mm.add('(min-width: 900px)', () => {
-      const track = document.querySelector('.gallery-track');
-      if (!track) return;
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const slide = gsap.to(track, {
-        x: () => -distance(), ease: 'none',
-        scrollTrigger: { trigger: '.gallery', start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 }
-      });
-      gsap.utils.toArray('.shot img').forEach(img => gsap.fromTo(img, { xPercent: -5 }, {
-        xPercent: 5, ease: 'none',
-        scrollTrigger: { trigger: img.parentElement, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true }
-      }));
     });
   });
 
@@ -118,7 +102,6 @@ export async function initMotion() {
     mqStack.removeEventListener?.('change', refreshStack);
     magnets.forEach(off => off());
     stack.forEach(t => t.kill());
-    mm.revert();
     ctx.revert();
     gsap.ticker.remove(tick);
     lenis.destroy();

@@ -42,6 +42,10 @@ function usePageEffects(setMenuOpen, setHeaderState) {
       }
     }
 
+    // A shared link such as /#work: the section only exists after the first render, so jump to it now.
+    const target = window.location.hash.length > 1 && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+
     // "View project" label that follows the pointer over project images.
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const onMove = event => {

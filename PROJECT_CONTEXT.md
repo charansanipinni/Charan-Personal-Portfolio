@@ -75,7 +75,7 @@ Rebuilt the visual design for a cleaner, Framer-inspired feel: floating glass na
 
 Removed the Tatsyana Wade project and every link to tatsyana.store, because the domain no longer loads. Her written feedback is kept as the site's testimonial, with the original message image linked. Behance was removed from the footer because the profile has no projects. Threads now links to @charan_sanipinni (the old @charan__sanipinni__ handle does not exist) and Facebook links directly to facebook.com/GrowWithCharan.
 
-Link previews now use https://charan-personal-portfolio-three.vercel.app/ and `assets/og-image.jpg` (1200×630). The hero portrait is served as `charan-portrait.webp` (41 KB instead of the 1.8 MB PNG). `content-engine-workflow.jpg` is a crop of the original phone screenshot without its black bars; the uncropped original is still linked from the case study.
+Link previews used https://charan-personal-portfolio-three.vercel.app/ at the time and `assets/og-image.jpg` (1200×630). The hero portrait is served as `charan-portrait.webp` (41 KB instead of the 1.8 MB PNG). `content-engine-workflow.jpg` is a crop of the original phone screenshot without its black bars; the uncropped original is still linked from the case study.
 
 ## Cinematic redesign — 12 December 2026 (second pass)
 
@@ -84,3 +84,10 @@ Visual system now comes from Charan's own coastal photos: sea mist `#e6ecea`, de
 The hero puts a giant "CHARAN" behind a background-removed cut-out of the studio portrait (`assets/photos/charan-cutout.webp`, plus a 640px version), fading into the page. After it: a statement whose words light up on scroll, a tools marquee, sticky project cards that stack and dim, the workflow walkthrough, a pinned sideways photo gallery ("Away from the screen"), services, process, about with the B&W portrait, the client quote, FAQ and a dark contact section that ends in a "SANIPINNI" wordmark.
 
 Motion lives in `src/motion.js`: Lenis smooth scrolling and GSAP ScrollTrigger, loaded on demand only when IntersectionObserver exists and reduced motion is off. Everything animates transforms and opacity only. Scroll reveals are hidden only under the `can-animate` class that `index.html` sets, with a 5-second fallback, so content never stays invisible if the script fails. The reference video's statistics were deliberately not copied; no metrics are invented.
+
+## Follow-up — 12 December 2026
+
+- Removed the "Away from the screen" photo gallery and the six photos only it used.
+- The workflow section is now "What an automation actually does": a one-line summary, a before/after comparison, all four steps visible at once in plain words (It notices, AI writes, It publishes, It reports), and the step detail below.
+- The Vercel project is now named `charan-portfolio`. `charan-portfolio.vercel.app` was already taken by another account, so the site lives at https://charan-sanipinni-portfolio.vercel.app/ and the old `-three` address redirects there. Canonical and link-preview URLs point to the new address; `og-image.jpg` was regenerated from the new hero.
+- Opening a link with a section hash (for example `/#work`) now scrolls to that section on load.

@@ -65,20 +65,26 @@ export const projects = [
 export const flows = {
   content: {
     name: 'The Content Engine',
+    summary: 'Turns a finished video into a YouTube upload that is ready to go, and tells the team.',
+    before: 'Every upload meant writing the title, description and tags by hand, publishing it, then messaging the team with the link.',
+    after: 'You drop the video into a Google Drive folder. The words are drafted for you to check, the upload is prepared and the team gets the update.',
     steps: [
-      { node: 'Google Drive', title: 'A new video arrives', body: 'On a schedule, the workflow checks Google Drive for new video files.', output: 'A video file, ready to process', tip: 'Every later step works from this one source, so nothing drifts out of sync.' },
-      { node: 'OpenAI', title: 'AI drafts the words', body: 'AI writes a title, a description, SEO tags and a short-form script from the video.', output: 'Title, description, tags and a short script', tip: 'You review the drafts for accuracy and tone before anything goes live.' },
-      { node: 'YouTube', title: 'Publishing is handled', body: 'The prepared video and its metadata are sent to YouTube.', output: 'A video with complete metadata', tip: 'Publishing permissions and review rules are set up with you.' },
-      { node: 'Slack + WhatsApp', title: 'The team hears about it', body: 'A summary goes to Slack and WhatsApp so everyone knows what was published.', output: 'An update in the apps your team already uses', tip: 'No one has to copy links around by hand.' }
+      { kind: 'It notices', node: 'Google Drive', title: 'A new video arrives', body: 'On a schedule, the workflow checks Google Drive for new video files.', output: 'A video file, ready to process', tip: 'Every later step works from this one source, so nothing drifts out of sync.' },
+      { kind: 'AI writes', node: 'OpenAI', title: 'AI drafts the words', body: 'AI writes a title, a description, SEO tags and a short-form script from the video.', output: 'Title, description, tags and a short script', tip: 'You review the drafts for accuracy and tone before anything goes live.' },
+      { kind: 'It publishes', node: 'YouTube', title: 'Publishing is handled', body: 'The prepared video and its metadata are sent to YouTube.', output: 'A video with complete metadata', tip: 'Publishing permissions and review rules are set up with you.' },
+      { kind: 'It reports', node: 'Slack + WhatsApp', title: 'The team hears about it', body: 'A summary goes to Slack and WhatsApp so everyone knows what was published.', output: 'An update in the apps your team already uses', tip: 'No one has to copy links around by hand.' }
     ]
   },
   stories: {
     name: 'Hidden Muses',
+    summary: 'Finds stories that haven’t been covered yet and emails them as a short digest every morning.',
+    before: 'Searching for fresh stories by hand each day, and trying to remember which ones had already been shared.',
+    after: 'A short, readable digest arrives every morning, and the same story is never sent twice.',
     steps: [
-      { node: 'Google Sheets', title: 'Remember what was sent', body: 'Each morning the workflow loads every story it has already shared.', output: 'A list of previous stories', tip: 'A research workflow is only useful if it remembers yesterday.' },
-      { node: 'AI research', title: 'Look somewhere new', body: 'An exclusion list steers AI-assisted research toward stories that haven’t been covered.', output: 'Fresh story candidates', tip: 'The exclusion list keeps repeats out of the next digest.' },
-      { node: 'Formatter', title: 'Make it readable', body: 'The best stories are formatted into a short email digest.', output: 'A clean, skimmable digest', tip: 'Sources and relevance are checked as part of the flow.' },
-      { node: 'Gmail + log', title: 'Send and log', body: 'The digest is emailed and each story is logged so it is never sent twice.', output: 'A sent digest and an updated history', tip: 'Tomorrow’s run starts from today’s log.' }
+      { kind: 'It remembers', node: 'Google Sheets', title: 'Remember what was sent', body: 'Each morning the workflow loads every story it has already shared.', output: 'A list of previous stories', tip: 'A research workflow is only useful if it remembers yesterday.' },
+      { kind: 'AI researches', node: 'AI research', title: 'Look somewhere new', body: 'An exclusion list steers AI-assisted research toward stories that haven’t been covered.', output: 'Fresh story candidates', tip: 'The exclusion list keeps repeats out of the next digest.' },
+      { kind: 'It tidies up', node: 'Formatter', title: 'Make it readable', body: 'The best stories are formatted into a short email digest.', output: 'A clean, skimmable digest', tip: 'Sources and relevance are checked as part of the flow.' },
+      { kind: 'It delivers', node: 'Gmail + log', title: 'Send and log', body: 'The digest is emailed and each story is logged so it is never sent twice.', output: 'A sent digest and an updated history', tip: 'Tomorrow’s run starts from today’s log.' }
     ]
   }
 };
@@ -95,15 +101,4 @@ export const socials = [
   ['Threads', 'https://www.threads.com/@charan_sanipinni'],
   ['X', 'https://x.com/CharanSanipinni'],
   ['Facebook', 'https://www.facebook.com/GrowWithCharan']
-];
-
-// Charan's own photos, cropped and compressed in public/assets/photos.
-export const gallery = [
-  { src: 'pier-golden.webp', w: 1600, h: 720, shape: 'wide', alt: 'Charan on the cliffs at golden hour, looking out at an old pier over a turquoise sea' },
-  { src: 'rock-sit.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan sitting on rust-coloured rocks above the sea, looking towards the pier' },
-  { src: 'sea-stand.webp', w: 760, h: 1140, shape: 'tall', alt: 'Charan standing at the edge of a sea wall with turquoise water behind him' },
-  { src: 'pier-look.webp', w: 1600, h: 720, shape: 'wide', alt: 'Charan sitting on the rocks and looking back over his shoulder, with the pier behind' },
-  { src: 'golden-back.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan seen from behind, watching the pier under a golden evening sky' },
-  { src: 'road-walk.webp', w: 760, h: 1013, shape: 'tall', alt: 'Charan in a denim shirt walking down a tree-lined road' },
-  { src: 'sea-back.webp', w: 760, h: 1140, shape: 'tall', alt: 'Charan seen from behind, hands on hips, facing the open sea' }
 ];
