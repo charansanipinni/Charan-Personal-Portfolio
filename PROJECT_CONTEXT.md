@@ -67,3 +67,12 @@ Read this file, CONTENT_SOURCES.md, and README.md first. Inspect the current imp
 ## Authentic work and focused layout — 16 November 2026
 
 Removed Lead Desk and Inbox Assist from the gallery and case studies. The five supplied projects remain, with the original Content Engine and Hidden Muses screenshots now displayed using CSS framing (source images unchanged). Simplified explanatory maps remain in their case studies. Consolidated Tatsyana’s repeated testimonial cards into one launch quote with her original feedback visible and the launch post linked. No invented speakers or endorsements. Changed all authored branding to Charan Sanipinni; historic source screenshots remain unedited. Folded the duplicate creator section into About, removed the redundant proof strip, and refined responsive spacing, hover transitions, dialog entry, and modal scroll locking with reduced-motion support.
+
+
+## Professional redesign — 12 December 2026
+
+Rebuilt the visual design for a cleaner, Framer-inspired feel: floating glass navigation, a portrait hero with a small animated n8n node chain, tools marquee, two-column project grid with a pointer-following "View project" label, a dark interactive workflow walkthrough, services, process, about, a single client quote, an animated FAQ and a dark contact section. Inter is now the only typeface (Antonio removed). The draggable badge was removed.
+
+Removed the Tatsyana Wade project and every link to tatsyana.store, because the domain no longer loads. Her written feedback is kept as the site's testimonial, with the original message image linked. Behance was removed from the footer because the profile has no projects. Threads now links to @charan_sanipinni (the old @charan__sanipinni__ handle does not exist) and Facebook links directly to facebook.com/GrowWithCharan.
+
+Link previews now use https://charan-personal-portfolio-three.vercel.app/ and `assets/og-image.jpg` (1200×630). The hero portrait is served as `charan-portrait.webp` (41 KB instead of the 1.8 MB PNG). `content-engine-workflow.jpg` is a crop of the original phone screenshot without its black bars; the uncropped original is still linked from the case study.

@@ -1,85 +1,198 @@
-// Portfolio structure migrated from the original static page.
-export default function Layout({ menuOpen, setMenuOpen, filter, setFilter, flow, setFlow, step, setStep, flowExample, visibleProjects, handleMainClick }) {
-  return (<>
-  <div className="reading-progress" aria-hidden="true"></div>
-  <a className="skip-link" href="#main">Skip to content</a>
-  <header className="site-header">
-    <a className="brand" href="#home" aria-label="Charan Sanipinni, home"><span className="brand-name">Charan Sanipinni<span className="brand-role">AI automation &amp; content</span></span></a>
-    <nav className="desktop-nav" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#services">What I do</a><a href="#about">About me</a></nav>
-    <a className="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-    <button className="menu-toggle" aria-controls="mobile-nav" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><span></span><span></span></button>
-    <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#work" onClick={() => setMenuOpen(false)}>Selected work</a><a href="#services" onClick={() => setMenuOpen(false)}>What I do</a><a href="#about" onClick={() => setMenuOpen(false)}>About me</a><a href="#contact" onClick={() => setMenuOpen(false)}>Let’s talk ↗</a></nav>
-  </header>
-  <main id="main" tabIndex="-1" onClick={handleMainClick}>
-    <section className="hero" id="home" aria-labelledby="hero-title">
-      <div className="hero-top container"><p className="eyebrow">AI AUTOMATION BUILDER.<br />CONTENT CREATOR.</p><p className="availability"><span></span> Open for collaborations</p></div>
-      <div className="hero-stage">
-        <div className="hero-orbit orbit-one" aria-hidden="true"></div><div className="hero-orbit orbit-two" aria-hidden="true"></div>
-        <h1 id="hero-title">AI AUTOMATION<span className="sr-only"> by Charan Sanipinni</span></h1>
-        <div className="badge-rig" aria-label="Charan Sanipinni, AI automation specialist and content creator">
-          <svg className="badge-tether" viewBox="-320 -340 640 900" aria-hidden="true"><path d="M 0 -320 Q 0 -150 0 -10"></path></svg><div className="badge-body"><div className="badge-clip" aria-hidden="true"></div>
-          <div className="identity-card">
-            <div className="card-top"><span>HELLO, I’M</span></div>
-            <p className="card-name">CHARAN<br /><span>SANIPINNI</span></p>
-            <img className="badge-portrait" src="/assets/charan-portrait.png" alt="Charan Sanipinni in a black suit" width="1024" height="1536" fetchPriority="high" />
-            <div className="card-role"><span>AI AUTOMATION<br />&amp; CONTENT CREATION</span></div>
-            <div className="card-bottom"><span>INDEPENDENT<br />BUILDER &amp; CREATOR</span><span>HUMAN FIRST.<br />FUTURE READY.</span></div>
+import { contact, flows, projects, socials } from './data.js';
+
+const ExternalIcon = () => <svg className="icon-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" /></svg>;
+
+const nav = [['#work', 'Work'], ['#services', 'Services'], ['#about', 'About'], ['#faq', 'FAQ']];
+
+function Headline({ text }) {
+  return text.split(' ').map((word, i, all) => <span key={i}><span className="word" style={{ '--i': i }}>{word}</span>{i < all.length - 1 ? ' ' : ''}</span>);
+}
+
+function FlowCard() {
+  const nodes = [['Drive', 'drive'], ['AI', 'ai'], ['YouTube', 'yt'], ['Slack', 'slack']];
+  return <div className="flow-card" aria-hidden="true">
+    <div className="flow-card-head"><span className="flow-card-dot" />Content Engine</div>
+    <svg className="flow-wires" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M38 20 H262" /></svg>
+    <ol className="flow-nodes">{nodes.map(([name, key], i) => <li key={key} style={{ '--n': i }}><span className={`node node-${key}`} /><span>{name}</span></li>)}</ol>
+  </div>;
+}
+
+export default function Layout({ menuOpen, setMenuOpen, scrolled, filter, setFilter, flow, setFlow, step, setStep, handleMainClick }) {
+  const current = flows[flow];
+  const active = current.steps[step];
+  const shown = projects.filter(project => filter === 'all' || project.kind === filter);
+  const count = kind => projects.filter(project => kind === 'all' || project.kind === kind).length;
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
+      <div className="nav-pill">
+        <a className="brand" href="#home" aria-label="Charan Sanipinni, back to top"><span className="brand-mark" aria-hidden="true">CS</span><span className="brand-name">Charan Sanipinni</span></a>
+        <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
+        <a className="nav-cta" href="#contact">Contact</a>
+        <button className="menu-toggle" aria-controls="mobile-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><span /><span /></button>
+      </div>
+      <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
+        {[...nav, ['#contact', 'Contact']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+      </nav>
+    </header>
+
+    <main id="main" tabIndex="-1" onClick={handleMainClick}>
+      <section className="hero container" id="home" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="status"><span className="status-dot" aria-hidden="true" />Taking on new projects</p>
+          <h1 id="hero-title"><Headline text="Automations and websites that give you your time back." /></h1>
+          <p className="lede">I’m Charan Sanipinni. I connect the tools you already use with AI, build websites that turn visitors into conversations, and share what I learn along the way.</p>
+          <div className="hero-actions">
+            <button className="button button-primary" data-inquiry="">Start a project</button>
+            <a className="button button-ghost" href="#work">See my work</a>
           </div>
+        </div>
+        <figure className="hero-portrait">
+          <img src="/assets/charan-portrait.webp" alt="Charan Sanipinni in a dark suit, seated" width="900" height="1350" fetchPriority="high" />
+          <FlowCard />
+        </figure>
+      </section>
+
+      <div className="tools" aria-label="Tools I build with">
+        <p className="container tools-label">Tools I build with</p>
+        <div className="marquee"><div className="marquee-track">
+          {[0, 1].map(copy => <ul key={copy} aria-hidden={copy === 1 || undefined}>{['n8n', 'OpenAI', 'Google Drive', 'Gmail', 'Google Sheets', 'YouTube', 'Slack', 'WhatsApp', 'Webhooks & APIs', 'Vercel'].map(tool => <li key={tool}>{tool}</li>)}</ul>)}
         </div></div>
-        <p className="badge-play-hint">GRAB, STRETCH &amp; LET GO ↗</p>
       </div>
-      <div className="hero-bottom container"><div><span className="eyebrow">LESS BUSYWORK. MORE POSSIBILITIES.</span><p>I connect your tools, simplify the repetitive,<br />and make room for your next big idea.</p></div><div className="hero-actions"><button className="button button-dark" data-inquiry="">Let’s build something <span aria-hidden="true">↗</span></button><a className="text-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a></div></div>
-      <div className="hero-foot container"><span>AI AUTOMATION · WEBSITES · CONTENT</span><a href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
-    </section>
-    <div className="tool-strip" aria-label="Tools and connected platforms"><div className="container"><span className="strip-label">CONNECTING THE DOTS WITH</span><span className="tool-name">n8n</span><span className="tool-name">OpenAI</span><span className="tool-name">Google Workspace</span><span className="tool-name">Webhooks</span><span className="tool-name">APIs</span></div></div>
-    <section className="work-section section container" id="work" aria-labelledby="work-heading">
-      <div className="section-label"><span>01 / SELECTED WORK</span><span>IDEAS, CONNECTED.</span></div>
-      <div className="section-heading"><h2 id="work-heading">Less repetition.<br /><span className="muted">More creation.</span></h2><div className="section-intro"><p>Websites you can visit. Workflows you can explore. A closer look at the work I build.</p><div className="filters" role="group" aria-label="Filter projects"><button data-filter="all" className={filter === "all" ? "filter active" : "filter"} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All work <sup>05</sup></button><button data-filter="automation" className={filter === "automation" ? "filter active" : "filter"} aria-pressed={filter === "automation"} onClick={() => setFilter("automation")}>Automation</button><button data-filter="website" className={filter === "website" ? "filter active" : "filter"} aria-pressed={filter === "website"} onClick={() => setFilter("website")}>Websites</button></div></div></div>
-<div className="projects">
-        <article className="project-card project-featured" data-category="automation" hidden={filter !== "all" && filter !== "automation"}><button className="project-image workflow-screenshot phone-workflow" data-project="youtube" aria-label="Explore YouTube Content Engine"><img src="/assets/youtube-workflow-original.jpeg" alt="Original n8n Content Engine workflow with Google Drive, OpenAI, YouTube, Slack, and WhatsApp" width="1200" height="760" loading="lazy" /><span className="project-open" aria-hidden="true">↗</span><span className="visual-label">N8N WORKFLOW</span></button><div className="project-meta"><div><p className="project-category">AI AUTOMATION / CONTENT OPERATIONS</p><h3><button data-project="youtube">The Content Engine <span aria-hidden="true">↗</span></button></h3><p>An n8n workflow connecting Google Drive videos to AI titles, descriptions, SEO tags, short scripts, and publishing updates.</p></div><span className="project-number">01</span></div><div className="tags"><span>n8n</span><span>OpenAI</span><span>YouTube</span><span>Google Drive</span></div><button className="project-text-link" data-project="youtube">Explore the project <span aria-hidden="true">↗</span></button></article>
-        <article className="project-card" data-category="automation" hidden={filter !== "all" && filter !== "automation"}><button className="project-image workflow-screenshot" data-project="muses" aria-label="Explore Hidden Muses story discovery"><img src="/assets/hidden-muses-original.jpeg" alt="Original Hidden Muses n8n workflow with daily research, email digest, and no-repeat logging" width="1200" height="760" loading="lazy" /><span className="project-open" aria-hidden="true">↗</span><span className="visual-label">N8N WORKFLOW</span></button><div className="project-meta"><div><p className="project-category">AI AUTOMATION / RESEARCH</p><h3><button data-project="muses">Hidden Muses <span aria-hidden="true">↗</span></button></h3><p>Daily story research, an email digest, and a history log that keeps previously shared ideas out of the next search.</p></div><span className="project-number">02</span></div><div className="tags"><span>n8n</span><span>AI research</span><span>Email digests</span></div><button className="project-text-link" data-project="muses">Explore the project <span aria-hidden="true">↗</span></button></article>
-        <article className="project-card website-project" data-category="website" hidden={filter !== "all" && filter !== "website"}><button className="project-image" data-project="travel" aria-label="Explore Tatsyana’s travel coaching website collaboration"><img src="/assets/tatsyana-hero.webp" alt="Supplied screenshot of Tatsyana’s travel coaching and safety website hero" width="1200" height="760" loading="lazy" /><span className="project-open" aria-hidden="true">↗</span><span className="visual-label">CLIENT WEBSITE</span></button><div className="project-meta"><div><p className="project-category">CLIENT COLLABORATION / WEBSITE</p><h3><button data-project="travel">A safer way to explore <span aria-hidden="true">↗</span></button></h3><p>A home for travel safety guidance, a free guide, and one-to-one coaching. Backed by Tatsyana’s own recommendation.</p></div><span className="project-number">03</span></div><div className="tags"><span>Website</span><span>Personal brand</span><span>Creator business</span></div><button className="project-text-link" data-project="travel">Explore the collaboration <span aria-hidden="true">↗</span></button><a className="project-visit" href="https://tatsyana.store" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
-        <article className="project-card website-project" data-category="website" hidden={filter !== "all" && filter !== "website"}>
-          <button className="project-image" data-project="scitisense" aria-label="Explore Scitisense Futurize"><img src="/assets/scitisense-hero.webp" alt="Hero section from the supplied Scitisense Futurize website recording" width="1586" height="992" loading="lazy" /><span className="project-open" aria-hidden="true">↗</span><span className="visual-label">WEBSITE PREVIEW</span></button>
-          <div className="project-meta"><div><p className="project-category">WEBSITE / RESEARCH &amp; TECHNOLOGY</p><h3><button data-project="scitisense">Scitisense Futurize <span aria-hidden="true">↗</span></button></h3><p>Scientific thinking, made approachable. An interactive business website for research, technology, and consultancy.</p></div><span className="project-number">04</span></div>
-          <div className="tags"><span>Business website</span><span>Interactive design</span><span>Research &amp; technology</span></div><span className="recording-flag">▶ WEBSITE WALKTHROUGH INCLUDED</span><div className="project-actions"><button className="project-text-link" data-project="scitisense">Explore the website <span aria-hidden="true">↗</span></button><a className="project-visit" href="https://www.scitisensefuturize.in/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
-        </article>
-        <article className="project-card website-project" data-category="website" hidden={filter !== "all" && filter !== "website"}>
-          <button className="project-image" data-project="akbar" aria-label="Explore Akbar’s digital home"><img src="/assets/akbar-hero.webp" alt="Hero section from the supplied recording of Akbar’s personal portfolio" width="1586" height="992" loading="lazy" /><span className="project-open" aria-hidden="true">↗</span><span className="visual-label">WEBSITE PREVIEW</span></button>
-          <div className="project-meta"><div><p className="project-category">WEBSITE / PERSONAL PORTFOLIO</p><h3><button data-project="akbar">Akbar’s digital home <span aria-hidden="true">↗</span></button></h3><p>A personal portfolio with an expressive hero, changing role titles, and doors into the work behind the person.</p></div><span className="project-number">05</span></div>
-          <div className="tags"><span>Personal brand</span><span>Portfolio</span><span>Motion design</span></div><span className="recording-flag">▶ WEBSITE WALKTHROUGH INCLUDED</span><div className="project-actions"><button className="project-text-link" data-project="akbar">Explore the website <span aria-hidden="true">↗</span></button><a className="project-visit" href="https://akbar-teal.vercel.app/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
-        </article>
 
+      <section className="section container" id="work" aria-labelledby="work-heading">
+        <div className="section-head reveal">
+          <div><h2 id="work-heading">Selected work</h2><p className="section-intro">Two automations you can step through and two live websites you can visit.</p></div>
+          <div className="filters" role="group" aria-label="Filter projects">
+            {[['all', 'All'], ['automation', 'Automation'], ['website', 'Websites']].map(([key, label]) => <button key={key} data-filter={key} className="filter" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}<span className="filter-count">{count(key)}</span></button>)}
+          </div>
+        </div>
+        <div className="projects">
+          {projects.map(project => <article key={project.id} className="project-card reveal" hidden={!shown.includes(project)}>
+            <button className="card-media" data-project={project.id} aria-label={`Open the ${project.title} case study`}>
+              <img src={`/assets/${project.image}`} alt={project.alt} width={project.width} height={project.height} loading="lazy" />
+              <span className="card-cursor" aria-hidden="true">View project</span>
+            </button>
+            <div className="card-body">
+              <p className="card-label">{project.label}{project.video && <span className="card-flag">Video walkthrough</span>}</p>
+              <h3><button data-project={project.id}>{project.title}</button></h3>
+              <p className="card-summary">{project.summary}</p>
+              <div className="card-foot">
+                <ul className="tags" aria-label="Tools and type">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                {project.url && <a className="visit-link" href={project.url} target="_blank" rel="noopener noreferrer">Visit site<ExternalIcon /></a>}
+              </div>
+            </div>
+          </article>)}
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'project' : 'projects'} shown.`}</p>
+      </section>
 
-      </div><p className="work-caption">Explore the original workflow screenshots, website previews, and project walkthroughs.</p><p className="sr-only" id="filter-status" role="status" aria-live="polite">{`${visibleProjects} ${visibleProjects === 1 ? "project" : "projects"} shown.`}</p>
+      <section className="lab" aria-labelledby="lab-title">
+        <div className="container">
+          <div className="section-head reveal">
+            <div><h2 id="lab-title">How an automation works</h2><p className="section-intro">Pick a workflow and follow it from start to finish. These are illustrated walkthroughs of the real n8n workflows above.</p></div>
+            <div className="flow-picker" role="group" aria-label="Choose a workflow">
+              {Object.entries(flows).map(([key, value]) => <button key={key} data-flow={key} aria-pressed={flow === key} onClick={() => { setFlow(key); setStep(0); }}>{value.name}</button>)}
+            </div>
+          </div>
+          <div className="track reveal" role="group" aria-label="Workflow steps" style={{ '--progress': step / 3 }}>
+            <span className="track-line" aria-hidden="true"><span /></span>
+            {current.steps.map((item, i) => <button key={item.node} className="track-node" data-flow-step={i} aria-pressed={step === i} aria-controls="flow-result" onClick={() => setStep(i)}>
+              <span className="track-dot" aria-hidden="true" /><span className="track-name">{item.node}</span><span className="track-step">Step {i + 1}</span>
+            </button>)}
+          </div>
+          <div className="flow-result" id="flow-result">
+            <div className="flow-copy" aria-live="polite" aria-atomic="true" key={`${flow}-${step}`}>
+              <p className="flow-count" id="flow-count">{`0${step + 1} / 04`}</p>
+              <h3 id="flow-title">{active.title}</h3>
+              <p>{active.body}</p>
+            </div>
+            <div className="flow-side" key={`side-${flow}-${step}`}>
+              <div className="flow-output"><span>Output</span><strong>{active.output}</strong></div>
+              <p className="flow-tip">{active.tip}</p>
+              <button className="button button-light" id="flow-next" onClick={() => setStep(value => (value + 1) % 4)}>{step === 3 ? 'Start again' : 'Next step'}</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="workflow-lab" aria-labelledby="lab-title">
-        <div className="lab-heading"><div><p className="eyebrow">INSIDE THE WORKFLOW</p><h3 id="lab-title">A few connections.<br />A whole new way to work.</h3></div><p>Pick a project and follow the idea from input to handoff. A guided illustration of the systems behind the work.</p></div>
-        <div className="flow-picker" role="group" aria-label="Choose a workflow"><button data-flow="content" aria-controls="flow-result" aria-pressed={flow === "content"} onClick={() => { setFlow("content"); setStep(0); }}>The Content Engine</button><button data-flow="stories" aria-controls="flow-result" aria-pressed={flow === "stories"} onClick={() => { setFlow("stories"); setStep(0); }}>Hidden Muses</button></div>
-        <div className="flow-layout"><div className="flow-steps" role="group" aria-label="Explore workflow steps"><button data-flow-step="0" aria-controls="flow-result" aria-pressed={step === 0} onClick={() => setStep(0)}><span>01</span> The starting point <span aria-hidden="true">→</span></button><button data-flow-step="1" aria-controls="flow-result" aria-pressed={step === 1} onClick={() => setStep(1)}><span>02</span> The intelligence <span aria-hidden="true">→</span></button><button data-flow-step="2" aria-controls="flow-result" aria-pressed={step === 2} onClick={() => setStep(2)}><span>03</span> The preparation <span aria-hidden="true">→</span></button><button data-flow-step="3" aria-controls="flow-result" aria-pressed={step === 3} onClick={() => setStep(3)}><span>04</span> The handoff <span aria-hidden="true">→</span></button></div>
-          <div className="flow-result" id="flow-result"><div className="flow-result-top"><span>WORKFLOW WALKTHROUGH</span><span id="flow-count">{`0${step + 1} / 04`}</span></div><div aria-live="polite" aria-atomic="true"><h4 id="flow-title">{flowExample[0]}</h4><p id="flow-description">{flowExample[1]}</p><div className="flow-output"><span id="flow-output-label">{flowExample[2]}</span><strong id="flow-output">{flowExample[3]}</strong></div><p id="flow-note">{flowExample[4]}</p></div><button id="flow-next" onClick={() => setStep(value => (value + 1) % 4)}>{step === 3 ? "Back to the beginning ↺" : "Next step →"}</button></div></div>
-        <p className="lab-caption">Interactive preview of the workflow design. Sample outputs; no live services are connected.</p>
-      </div>
-    </section>
-    <section className="services-section section" id="services" aria-labelledby="services-heading"><div className="container"><div className="section-label"><span>02 / WHAT I CAN HELP WITH</span><span>LESS FRICTION. MORE FOCUS.</span></div><div className="section-heading"><h2 id="services-heading">Your next chapter.<br /><span className="muted">A little more automatic.</span></h2><p className="section-intro">I bring technology and creativity together to help businesses work better, build a stronger presence, and make room for growth.</p></div>
-      <div className="service-list">
-        <article className="service-row"><span className="service-index">01</span><div className="service-title"><h3>AI automation</h3></div><div className="service-copy"><p>Turn repetitive tasks into connected workflows. From lead follow-ups to research digests and content operations, let your tools work together.</p><div className="tags"><span>Workflow design</span><span>AI integrations</span><span>Business systems</span></div></div><button className="round-link" data-inquiry="" data-service="AI automation" aria-label="Discuss an AI automation project">↗</button></article>
-        <article className="service-row"><span className="service-index">02</span><div className="service-title"><h3>Websites that<br />mean business</h3></div><div className="service-copy"><p>Give your work a home that feels like you. Clear, thoughtful websites that guide visitors from discovering your brand to starting a conversation.</p><div className="tags"><span>Personal portfolios</span><span>Business websites</span><span>Landing pages</span></div></div><button className="round-link" data-inquiry="" data-service="Website project" aria-label="Discuss a website project">↗</button></article>
-        <article className="service-row"><span className="service-index">03</span><div className="service-title"><h3>Content &amp;<br />personal branding</h3></div><div className="service-copy"><p>Make your experience useful to someone else. Content strategy, practical storytelling, and creator workflows that help you show up with purpose.</p><div className="tags"><span>Content strategy</span><span>Creator workflows</span><span>Personal brand</span></div></div><button className="round-link" data-inquiry="" data-service="Content & personal branding" aria-label="Discuss content and personal branding">↗</button></article>
-      </div>
-      <div className="process"><p className="eyebrow">HOW WE GET THERE</p><div><span>01</span><h4>Find the friction.</h4><p>We map what’s slowing you down and define what a useful result looks like.</p></div><div><span>02</span><h4>Build the right thing.</h4><p>I connect the pieces, test the flow, and keep you involved as it takes shape.</p></div><div><span>03</span><h4>Make it yours.</h4><p>You get a walkthrough and a clear handoff, so the system fits your day-to-day.</p></div></div>
-    </div></section>
-    <section className="about-section section container" id="about" aria-labelledby="about-heading"><div className="section-label"><span>03 / THE PERSON BEHIND THE PROCESS</span><span>CHARAN SANIPINNI</span></div><div className="about-grid"><div className="about-photo"><img src="/assets/charan-portrait.png" alt="Portrait of Charan Sanipinni" width="1024" height="1536" loading="lazy" /><span className="photo-caption">CHARAN SANIPINNI / BUILDER &amp; CREATOR</span></div><div className="about-copy"><h2 id="about-heading">A builder’s mindset.<br /><span className="muted">A creator’s instinct.</span></h2><p className="about-lead">Hey, I’m Charan. I like turning<br />“there has to be a better way”<br />into something that actually works.</p><p>I build AI automations, take on freelance projects, and help businesses connect their tools, ideas, and online presence. The goal is simple: less time on repetitive work, more space to grow.</p><p>I’m also a content creator. I share the lessons from my own journey, explain new updates, and break down career and creator skills into steps people can actually use.</p><a className="text-link" href="https://www.linkedin.com/in/charan-sanipinni-650233379" target="_blank" rel="noopener noreferrer">Get to know me on LinkedIn <span aria-hidden="true">↗</span></a><a className="text-link about-social" href="https://www.instagram.com/charan_sanipinni/" target="_blank" rel="noopener noreferrer">Follow my work on Instagram <span aria-hidden="true">↗</span></a><div className="about-values"><span><b>01</b> Practical over complicated</span><span><b>02</b> Clarity at every step</span><span><b>03</b> Built with people in mind</span></div></div></div></section>
-    <section className="testimonial-section section container" id="client-feedback" aria-labelledby="testimonial-heading">
-      <div className="section-label"><span>04 / CLIENT FEEDBACK</span><span>THE WORDS BEHIND THE WORK</span></div>
-      <div className="testimonial-grid">
-        <div><h2 id="testimonial-heading">Good work starts<br /><span className="muted">with understanding.</span></h2><p className="testimonial-context">A website built around a travel coach’s vision. Here’s what Tatsyana shared when her new platform launched.</p><a className="text-link" href="https://tatsyana.store" target="_blank" rel="noopener noreferrer">Explore the website <span aria-hidden="true">↗</span></a></div>
-        <figure className="quote-card"><span className="quote-mark" aria-hidden="true">“</span><blockquote>It has been an absolute pleasure working with Charan on this project!</blockquote><figcaption><span className="client-initials" aria-hidden="true">TW</span><span><b>Tatsyana Wade</b><span>Travel coach &amp; content creator</span></span><span className="quote-source">WEBSITE LAUNCH<br />RECOMMENDATION</span></figcaption></figure>
-      </div>
-      <div className="feedback-proof"><div><p className="eyebrow">IN HER OWN WORDS</p><h3>The original feedback.</h3><p>Her notes on communication, collaboration, and bringing the website’s vision to life.</p><a className="text-link" href="/assets/tatsyana-recommendation.webp" target="_blank" rel="noopener noreferrer">Read the launch post <span aria-hidden="true">↗</span></a></div><a className="feedback-image" href="/assets/tatsyana-feedback.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the original client feedback"><img src="/assets/tatsyana-feedback.webp" alt="Original feedback praising Charan’s communication, creativity, and work on the website" width="1080" height="513" loading="lazy" /><span>View original feedback ↗</span></a></div>
-    </section>
-<section className="faq-section section container" aria-labelledby="faq-heading"><div><p className="eyebrow">A FEW THINGS YOU MIGHT BE WONDERING</p><h2 id="faq-heading">Let’s clear<br /><span className="muted">things up.</span></h2></div><div className="faq-list"><details><summary>What can you automate for my business?<span aria-hidden="true">+</span></summary><p>A good starting point is any repeatable task: moving information between tools, preparing content, organizing leads, or sending research updates. We’ll review your current process and choose a focused first workflow.</p></details><details><summary>Do I need to understand AI or coding?<span aria-hidden="true">+</span></summary><p>No. Tell me what you do today and where it gets frustrating. I’ll explain the options in plain language and walk you through the finished setup.</p></details><details><summary>Can we start with a small project?<span aria-hidden="true">+</span></summary><p>Absolutely. A single useful workflow or a focused landing page is a sensible place to begin. We’ll agree on the scope, deliverables, and cost before the work starts.</p></details><details><summary>How long does a project take?<span aria-hidden="true">+</span></summary><p>It depends on the tools involved, the complexity of the workflow, and the content available. Once we’ve discussed your brief, I’ll propose a timeline that fits the actual scope.</p></details><details><summary>Will I be able to manage it after handoff?<span aria-hidden="true">+</span></summary><p>The handoff includes a walkthrough of how your website or workflow works and what needs ongoing attention. We can also discuss support if you’d like help as your needs change.</p></details></div></section>
-    <section className="contact-section" id="contact" aria-labelledby="contact-heading"><div className="container"><div className="section-label"><span>05 / LET’S MAKE IT HAPPEN</span><span className="availability"><span></span> OPEN FOR COLLABORATIONS</span></div><div className="contact-top"><h2 id="contact-heading">BIG IDEAS.<br /><span>REAL SYSTEMS.</span></h2><div><p>Got a task that takes too long?<br />A business ready for its next chapter?<br />I’d love to hear about it.</p><button className="button button-dark" data-inquiry="">Start a conversation <span aria-hidden="true">↗</span></button></div></div><div className="contact-methods"><a href="mailto:charansanipinni96@gmail.com"><span>EMAIL ME</span><strong>charansanipinni96@gmail.com</strong><span aria-hidden="true">↗</span></a><a href="https://wa.me/919394083525" target="_blank" rel="noopener noreferrer"><span>LET’S CHAT ON WHATSAPP</span><strong>+91 93940 83525</strong><span aria-hidden="true">↗</span></a></div><div className="footer-bottom"><a className="brand" href="#home"><span className="brand-name">Charan Sanipinni<span className="brand-role">AI automation &amp; content</span></span></a><nav aria-label="Social profiles"><a href="https://www.instagram.com/charan_sanipinni/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/charan-sanipinni-650233379" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://x.com/CharanSanipinni" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.threads.com/@charan__sanipinni__" target="_blank" rel="noopener noreferrer">Threads ↗</a><a href="https://www.facebook.com/share/1ACUubGHBd/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.behance.net/charansanipinni" target="_blank" rel="noopener noreferrer">Behance ↗</a></nav><p>© <span id="year">{new Date().getFullYear()}</span> Charan Sanipinni.<br />Built with intent. Always evolving.</p></div></div></section>
-  </main>
-</>);
+      <section className="section container" id="services" aria-labelledby="services-heading">
+        <div className="section-head reveal"><div><h2 id="services-heading">What I can help with</h2><p className="section-intro">Most projects start small: one workflow, one landing page, or one content system. We can grow it from there.</p></div></div>
+        <div className="services">
+          {[
+            ['AI automation', 'Hand the repetitive work to a workflow. Lead follow-ups, research digests, content prep and moving data between apps.', ['Workflow design in n8n', 'AI writing and sorting steps', 'Connections to Gmail, Sheets, Slack, WhatsApp']],
+            ['Websites', 'A clear, fast website that explains what you do and makes it easy for the right people to contact you.', ['Business and portfolio sites', 'Landing pages', 'Contact and WhatsApp hand-off']],
+            ['Content & personal brand', 'Turn your experience into content people find useful, with a system that makes posting regularly realistic.', ['Content planning', 'Creator workflows', 'Profile and brand clean-up']]
+          ].map(([title, body, items], i) => <article className="service reveal" style={{ '--d': i }} key={title}>
+            <h3>{title}</h3><p>{body}</p>
+            <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+            <button className="text-button" data-inquiry="" data-service={i === 0 ? 'AI automation' : i === 1 ? 'Website project' : 'Content & personal branding'}>Ask about {title.toLowerCase()}</button>
+          </article>)}
+        </div>
+        <div className="process reveal" aria-labelledby="process-heading">
+          <h3 id="process-heading">How a project runs</h3>
+          <ol>
+            <li><h4>Find the friction</h4><p>We look at what slows you down and agree what a good result looks like.</p></li>
+            <li><h4>Build and test</h4><p>I build it, test it with real examples and keep you updated as it takes shape.</p></li>
+            <li><h4>Hand it over</h4><p>You get a walkthrough and clear notes, so you can run it day to day.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="section container about" id="about" aria-labelledby="about-heading">
+        <figure className="about-photo reveal"><img src="/assets/charan-portrait.webp" alt="Portrait of Charan Sanipinni" width="900" height="1350" loading="lazy" /></figure>
+        <div className="about-copy reveal">
+          <h2 id="about-heading">Hi, I’m Charan.</h2>
+          <p className="about-lead">I like turning “there has to be a better way” into something that actually works.</p>
+          <p>I build AI automations and websites for businesses and creators, mostly with n8n, OpenAI and the tools they already use. The goal is simple: less time on repetitive work, more time for the parts that need a person.</p>
+          <p>I’m also a content creator. I share lessons from my own journey, explain new tools and break career and creator skills into steps people can follow.</p>
+          <ul className="values"><li>Practical over complicated</li><li>Clear at every step</li><li>Built around people</li></ul>
+          <div className="about-links">
+            <a className="text-link" href="https://www.linkedin.com/in/charan-sanipinni-650233379" target="_blank" rel="noopener noreferrer">LinkedIn<ExternalIcon /></a>
+            <a className="text-link" href="https://www.instagram.com/charan_sanipinni/" target="_blank" rel="noopener noreferrer">Instagram<ExternalIcon /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section container testimonial reveal" aria-labelledby="testimonial-heading">
+        <h2 className="sr-only" id="testimonial-heading">Client feedback</h2>
+        <figure>
+          <blockquote><p>He has been very supportive, very helpful, and very easy to communicate with. He is super creative and educational on building AI-assisted systems and workflows.</p></blockquote>
+          <figcaption><span className="avatar" aria-hidden="true">TW</span><span><strong>Tatsyana Wade</strong><span>Travel coach and content creator, website client</span></span></figcaption>
+        </figure>
+        <a className="text-link" href="/assets/tatsyana-feedback.webp" target="_blank" rel="noopener noreferrer">See her original message<ExternalIcon /></a>
+      </section>
+
+      <section className="section container faq" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="reveal">Questions people ask</h2>
+        <div className="faq-list reveal">
+          {[
+            ['What can you automate for my business?', 'Any task you repeat: moving information between apps, preparing content, sorting leads or sending research updates. We look at how you work today and pick one useful workflow to start with.'],
+            ['Do I need to understand AI or coding?', 'No. Tell me what you do now and where it gets frustrating. I’ll explain the options in plain language and walk you through the finished setup.'],
+            ['Can we start with a small project?', 'Yes. A single workflow or a focused landing page is a good place to begin. We agree on scope, deliverables and price before any work starts.'],
+            ['How long does a project take?', 'It depends on the tools involved and how much content is ready. After we talk through your brief, I’ll give you a timeline based on the actual scope.'],
+            ['Will I be able to manage it myself?', 'Yes. Every handover includes a walkthrough of how it works and what needs attention. If you want help later, we can arrange ongoing support.']
+          ].map(([q, a]) => <details key={q}><summary>{q}<span className="faq-icon" aria-hidden="true" /></summary><p>{a}</p></details>)}
+        </div>
+      </section>
+
+      <section className="contact" id="contact" aria-labelledby="contact-heading">
+        <div className="container">
+          <div className="contact-top reveal">
+            <h2 id="contact-heading">Got a task that eats your week?</h2>
+            <div><p>Tell me what you’re working on and I’ll reply with ideas and next steps.</p><button className="button button-light" data-inquiry="">Start a project</button></div>
+          </div>
+          <div className="contact-methods reveal">
+            <a href={`mailto:${contact.email}`}><span>Email</span><strong>{contact.email}</strong></a>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>{contact.phoneDisplay}</strong></a>
+          </div>
+          <footer className="footer">
+            <a className="brand" href="#home"><span className="brand-mark" aria-hidden="true">CS</span><span className="brand-name">Charan Sanipinni</span></a>
+            <nav aria-label="Social profiles">{socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}</nav>
+            <p>© {new Date().getFullYear()} Charan Sanipinni</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </>;
 }

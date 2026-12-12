@@ -20,14 +20,17 @@ assert.equal(new Set(ids).size, ids.length, 'Rendered IDs must be unique');
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   assert(ids.includes(link.hash.slice(1)), `Missing section target: ${link.hash}`);
 }
-assert.equal(document.querySelectorAll('.project-card').length, 5);
+assert.equal(document.querySelectorAll('.project-card').length, 4);
 assert.equal(document.querySelectorAll('[data-flow]').length, 2);
 assert.equal(document.querySelectorAll('[data-flow-step]').length, 4);
-assert.equal(document.querySelectorAll('[data-project]').length, 15);
+assert.equal(document.querySelectorAll('[data-project]').length, 8);
 assert.equal(document.querySelectorAll('a[href="https://www.instagram.com/charan_sanipinni/"]').length, 2);
 assert(document.body.textContent.includes('charansanipinni96@gmail.com'));
 assert(document.body.textContent.includes('The Content Engine'));
 assert(document.body.textContent.includes('Hidden Muses'));
+assert(!markup.includes('tatsyana.store'), 'The offline Tatsyana website must not be linked');
+assert(!markup.includes('charan__sanipinni__'), 'Threads must link to @charan_sanipinni');
+assert.equal(document.querySelectorAll('a[href="https://www.threads.com/@charan_sanipinni"]').length, 1);
 
 const output = resolve('dist');
 const html = await readFile(resolve(output, 'index.html'), 'utf8');
@@ -39,7 +42,7 @@ for (const element of document.querySelectorAll('[src^="/assets/"], [href^="/ass
   const assetPath = element.getAttribute('src') ?? element.getAttribute('href');
   await access(resolve(output, assetPath.slice(1)));
 }
-for (const asset of ['antonio.woff2', 'inter.woff2', 'youtube-workflow-original.jpeg', 'hidden-muses-original.jpeg', 'scitisense-walkthrough.mp4', 'akbar-walkthrough.mp4']) {
+for (const asset of ['inter.woff2', 'charan-portrait.webp', 'og-image.jpg', 'content-engine-workflow.jpg', 'youtube-workflow-original.jpeg', 'hidden-muses-original.jpeg', 'tatsyana-feedback.webp', 'scitisense-walkthrough.mp4', 'akbar-walkthrough.mp4']) {
   await access(resolve(output, 'assets', asset));
 }
-console.log(`Verified React output, ${ids.length} unique IDs, section links, five projects, workflow controls, and portfolio assets in dist/.`);
+console.log(`Verified React output, ${ids.length} unique IDs, section links, four projects, workflow controls, and portfolio assets in dist/.`);

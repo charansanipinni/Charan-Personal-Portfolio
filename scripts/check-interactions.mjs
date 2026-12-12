@@ -41,13 +41,13 @@ try {
   assert.equal(document.querySelector('#mobile-nav').hidden, true);
 
   await click('[data-filter="website"]');
-  assert.equal(document.querySelectorAll('.project-card:not([hidden])').length, 3);
+  assert.equal(document.querySelectorAll('.project-card:not([hidden])').length, 2);
   assert.equal(document.querySelector('[data-filter="website"]').getAttribute('aria-pressed'), 'true');
   await click('[data-filter="all"]');
-  assert.equal(document.querySelectorAll('.project-card:not([hidden])').length, 5);
+  assert.equal(document.querySelectorAll('.project-card:not([hidden])').length, 4);
 
   await click('[data-flow="stories"]');
-  assert.match(document.querySelector('#flow-title').textContent, /memory/i);
+  assert.match(document.querySelector('#flow-title').textContent, /remember/i);
   await click('[data-flow-step="3"]');
   assert.equal(document.querySelector('#flow-count').textContent, '04 / 04');
   await click('#flow-next');

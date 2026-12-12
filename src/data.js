@@ -1,55 +1,98 @@
-export const projectData = {
-  youtube: {
-    category: 'AI AUTOMATION / CONTENT OPERATIONS', title: 'The Content Engine', image: 'youtube-workflow-original.jpeg', phoneScreenshot: true, diagram: 'youtube-workflow.svg', alt: 'Original n8n YouTube Content Engine workflow',
-    intro: 'A multi-step n8n workflow that connects video files with AI-assisted content preparation, publishing, and team updates. Built around the repetitive work that sits between making a video and getting it ready to share.',
-    challenge: 'Content creation involves more than recording. Titles, descriptions, metadata, short-form ideas, and publishing updates all need to stay connected.',
-    steps: ['Start with a scheduled trigger and videos from Google Drive.', 'Prepare a title, description, SEO tags, and a short-form script with AI.', 'Connect the prepared content to YouTube and send Slack or WhatsApp updates.'],
-    note: 'Architecture based on the supplied n8n workflow: scheduled Drive input, AI metadata and script preparation, YouTube publishing, Slack and WhatsApp notifications. Original n8n editor screenshot. Explore a simplified map below; the interactive walkthrough demonstrates the architecture.'
+// Every project here is real work supplied by Charan. See CONTENT_SOURCES.md for provenance.
+export const projects = [
+  {
+    id: 'youtube',
+    kind: 'automation',
+    label: 'AI automation',
+    title: 'The Content Engine',
+    summary: 'An n8n workflow that takes a video from Google Drive and prepares its title, description, SEO tags and a short-form script, then publishes and notifies the team.',
+    image: 'content-engine-workflow.jpg', width: 722, height: 372,
+    alt: 'The Content Engine workflow in the n8n editor: schedule trigger, Google Drive, AI title and description, SEO tags, social formatting, short script, YouTube, Slack and WhatsApp',
+    tags: ['n8n', 'OpenAI', 'Google Drive', 'YouTube'],
+    intro: 'A multi-step n8n workflow for the repetitive work between finishing a video and getting it ready to share.',
+    challenge: 'Making a video is only half the job. Titles, descriptions, metadata, short-form ideas and publishing updates all need doing, and they need to stay consistent with each other.',
+    steps: ['A scheduled trigger picks up new videos from Google Drive.', 'AI drafts a title, description, SEO tags and a short-form script.', 'The workflow uploads to YouTube and sends a summary to Slack and WhatsApp.'],
+    note: 'Screenshot from the n8n editor. The walkthrough further down the page explains each step.',
+    diagram: 'youtube-workflow.svg', original: 'youtube-workflow-original.jpeg'
   },
-  muses: {
-    category: 'AI AUTOMATION / RESEARCH', title: 'Hidden Muses', image: 'hidden-muses-original.jpeg', diagram: 'hidden-muses.svg', alt: 'Original n8n Hidden Muses story discovery workflow',
-    intro: 'An automated story-hunting workflow designed to discover underexplored ideas, turn them into an email digest, and remember what has already been shared.',
-    challenge: 'Finding interesting stories can become a daily research loop. A useful digest needs fresh material and a reliable way to avoid sending the same ideas again.',
-    steps: ['Load previously sent stories on a daily schedule.', 'Build an exclusion list before AI-assisted story discovery.', 'Format the digest, email it, and log the new stories for the next run.'],
-    note: 'Based on my supplied “Hidden Muses — Underhyped Story Hunter” workflow reference. Original n8n editor screenshot, with a simplified map below to make the sequence easier to follow.'
+  {
+    id: 'muses',
+    kind: 'automation',
+    label: 'AI automation',
+    title: 'Hidden Muses',
+    summary: 'A daily research workflow that finds underexplored stories, emails them as a digest and logs every story so it never sends the same one twice.',
+    image: 'hidden-muses-original.jpeg', width: 1280, height: 649,
+    alt: 'Hidden Muses workflow in the n8n editor: daily trigger, already-sent stories, exclusion list, story discovery, digest formatting, Gmail and a no-repeat log',
+    tags: ['n8n', 'AI research', 'Gmail', 'Google Sheets'],
+    intro: 'An automated story hunter that finds fresh ideas, turns them into an email digest and remembers what it has already shared.',
+    challenge: 'Finding interesting stories every day turns into a research chore. A useful digest needs new material each time and a reliable way to avoid repeats.',
+    steps: ['Every day, load the stories that were already sent.', 'Build an exclusion list, then let AI search for new stories.', 'Format and email the digest, and log each new story for next time.'],
+    note: 'Screenshot from the n8n editor, with a simplified map of the same flow below.',
+    diagram: 'hidden-muses.svg', original: 'hidden-muses-original.jpeg'
   },
-  scitisense: {
-    category: 'WEBSITE / RESEARCH & TECHNOLOGY', title: 'Scitisense Futurize', image: 'scitisense-hero.webp', alt: 'Scitisense Futurize hero captured from the supplied recording',
-    intro: 'A business website presenting scientific research, technology services, training, and consultancy through a clear visual story. The supplied walkthrough shows the hero, interactive scenes, process, and collaborators.',
-    challenge: 'Make a broad technical offering understandable, with an engaging introduction and clear paths into services and contact.',
-    steps: ['Introduce the company through a focused hero and connected-systems visual.', 'Use interactive scenes and a three-step process to explain the work.', 'Guide visitors toward relevant expertise and a conversation.'],
-    note: 'Project supplied by Charan. The image and silent walkthrough are taken from his recording. Details describe the visible website; the company’s own metrics are not portfolio outcome claims.',
-    url: 'https://www.scitisensefuturize.in/', linkText: 'Visit Scitisense Futurize', video: 'scitisense-walkthrough.mp4'
+  {
+    id: 'scitisense',
+    kind: 'website',
+    label: 'Website',
+    title: 'Scitisense Futurize',
+    summary: 'A business website for a research and technology company, with interactive scenes that make a broad technical offering easy to follow.',
+    image: 'scitisense-hero.webp', width: 1890, height: 916,
+    alt: 'Scitisense Futurize home page hero: “Complex ideas. Made intelligent.”',
+    tags: ['Business website', 'Interactive', 'Research & tech'],
+    intro: 'A website presenting scientific research, technology services, training and consultancy as one clear story.',
+    challenge: 'Make a wide technical offering understandable, with an engaging introduction and obvious paths to services and contact.',
+    steps: ['Open with a focused hero and a connected-systems visual.', 'Explain the work with interactive scenes and a three-step process.', 'Guide visitors to the right expertise and a conversation.'],
+    note: 'The video is a screen recording of the live site, with sound removed.',
+    url: 'https://www.scitisensefuturize.in/', linkText: 'Visit scitisensefuturize.in', video: 'scitisense-walkthrough.mp4'
   },
-  akbar: {
-    category: 'WEBSITE / PERSONAL PORTFOLIO', title: 'Akbar’s digital home', image: 'akbar-hero.webp', alt: 'Akbar’s portfolio hero captured from the supplied recording',
-    intro: 'A personal portfolio that introduces Akbar through an expressive portrait-led hero, changing role titles, and a memorable set of doors into his work.',
-    challenge: 'Give a multifaceted personal brand a recognizable home while helping visitors find work, background, and contact information.',
-    steps: ['Build the introduction around a portrait and an adaptable role headline.', 'Use themed interactive doors to invite exploration of the portfolio.', 'Keep work, about, and contact destinations easy to reach.'],
-    note: 'Project supplied by Charan. Both the hero preview and the silent walkthrough come from the supplied website recording.',
+  {
+    id: 'akbar',
+    kind: 'website',
+    label: 'Website',
+    title: 'Akbar’s portfolio',
+    summary: 'A personal portfolio with a portrait-led hero, rotating role titles and a set of interactive doors into the work.',
+    image: 'akbar-hero.webp', width: 1884, height: 908,
+    alt: 'Akbar’s portfolio hero: “Hi, I’m Akbar” beside his portrait',
+    tags: ['Personal brand', 'Portfolio', 'Motion'],
+    intro: 'A personal portfolio that introduces Akbar with an expressive hero, changing role titles and a memorable set of doors into his work.',
+    challenge: 'Give a many-sided personal brand one recognisable home, while keeping work, background and contact easy to find.',
+    steps: ['Build the introduction around a portrait and a rotating role headline.', 'Invite exploration with themed, interactive doors.', 'Keep work, about and contact one click away.'],
+    note: 'The video is a screen recording of the live site, with sound removed.',
     url: 'https://akbar-teal.vercel.app/', linkText: 'Visit Akbar’s portfolio', video: 'akbar-walkthrough.mp4'
+  }
+];
+
+export const flows = {
+  content: {
+    name: 'The Content Engine',
+    steps: [
+      { node: 'Google Drive', title: 'A new video arrives', body: 'On a schedule, the workflow checks Google Drive for new video files.', output: 'A video file, ready to process', tip: 'Every later step works from this one source, so nothing drifts out of sync.' },
+      { node: 'OpenAI', title: 'AI drafts the words', body: 'AI writes a title, a description, SEO tags and a short-form script from the video.', output: 'Title, description, tags and a short script', tip: 'You review the drafts for accuracy and tone before anything goes live.' },
+      { node: 'YouTube', title: 'Publishing is handled', body: 'The prepared video and its metadata are sent to YouTube.', output: 'A video with complete metadata', tip: 'Publishing permissions and review rules are set up with you.' },
+      { node: 'Slack + WhatsApp', title: 'The team hears about it', body: 'A summary goes to Slack and WhatsApp so everyone knows what was published.', output: 'An update in the apps your team already uses', tip: 'No one has to copy links around by hand.' }
+    ]
   },
-  travel: {
-    category: 'CLIENT COLLABORATION / WEBSITE', title: 'A safer way to explore', image: 'tatsyana-hero.webp', alt: 'Supplied screenshot of Tatsyana’s travel coaching website',
-    intro: 'A website collaboration with Tatsyana Wade, a solo travel coach and content creator. Her platform brings together travel safety guidance, a free guide, and a way for visitors to connect with her.',
-    challenge: 'Translate a creator’s existing vision into a clear online home that introduces her work and helps visitors find the next step.',
-    steps: ['Collaborate around the client’s vision for her new website.', 'Support a digital presence for travel safety and coaching.', 'Bring the project to launch, as shared in Tatsyana’s public recommendation.'],
-    note: 'The hero image is the website screenshot supplied for this portfolio. Tatsyana’s recommendation and feedback are available in the client section below.',
-    url: 'https://tatsyana.store', linkText: 'Visit Tatsyana’s website'
+  stories: {
+    name: 'Hidden Muses',
+    steps: [
+      { node: 'Google Sheets', title: 'Remember what was sent', body: 'Each morning the workflow loads every story it has already shared.', output: 'A list of previous stories', tip: 'A research workflow is only useful if it remembers yesterday.' },
+      { node: 'AI research', title: 'Look somewhere new', body: 'An exclusion list steers AI-assisted research toward stories that haven’t been covered.', output: 'Fresh story candidates', tip: 'The exclusion list keeps repeats out of the next digest.' },
+      { node: 'Formatter', title: 'Make it readable', body: 'The best stories are formatted into a short email digest.', output: 'A clean, skimmable digest', tip: 'Sources and relevance are checked as part of the flow.' },
+      { node: 'Gmail + log', title: 'Send and log', body: 'The digest is emailed and each story is logged so it is never sent twice.', output: 'A sent digest and an updated history', tip: 'Tomorrow’s run starts from today’s log.' }
+    ]
   }
 };
 
-export const flowExamples = {
-  content: [
-    ['A video becomes the starting point.', 'A scheduled workflow looks for video files in Google Drive.', 'INPUT / GOOGLE DRIVE', 'A new video file', 'The same starting point keeps the preparation steps connected.'],
-    ['One source. Several useful drafts.', 'AI prepares a title, description, SEO tags, and a short-form script.', 'DRAFTS / AI PREPARATION', 'Title + description + tags + short script', 'Review the drafts for accuracy and tone before publishing.'],
-    ['Ready for the publishing step.', 'The workflow connects the prepared material to YouTube.', 'DESTINATION / YOUTUBE', 'Video and publishing metadata', 'Publishing permissions and review rules belong in the final setup.'],
-    ['Keep the people in the loop.', 'Slack and WhatsApp nodes connect the workflow to team updates.', 'HANDOFF / NOTIFICATIONS', 'An update in the tools your team uses', 'The workflow reference shows these connections; this demo does not send messages.']
-  ],
-  stories: [
-    ['Start with a little memory.', 'A daily trigger loads the stories already shared.', 'INPUT / STORY HISTORY', 'Previously sent stories', 'A useful research workflow remembers yesterday.'],
-    ['Give discovery a clear boundary.', 'An exclusion list guides AI-assisted story discovery toward fresh ideas.', 'RESEARCH / DISCOVERY', 'New story candidates', 'The exclusion list helps keep repeat ideas out of the next digest.'],
-    ['Turn research into a readable digest.', 'The selected stories are formatted for an email update.', 'DRAFT / EMAIL DIGEST', 'A concise collection of story ideas', 'Review sources and relevance as part of the production workflow.'],
-    ['Send, then remember.', 'The workflow connects email delivery with logging newly shared stories.', 'HANDOFF / EMAIL + LOG', 'A digest and an updated story history', 'This illustrated walkthrough uses sample labels and sends no email.']
-  ]
+export const contact = {
+  email: 'charansanipinni96@gmail.com',
+  whatsapp: 'https://wa.me/919394083525',
+  phoneDisplay: '+91 93940 83525'
 };
+
+export const socials = [
+  ['LinkedIn', 'https://www.linkedin.com/in/charan-sanipinni-650233379'],
+  ['Instagram', 'https://www.instagram.com/charan_sanipinni/'],
+  ['Threads', 'https://www.threads.com/@charan_sanipinni'],
+  ['X', 'https://x.com/CharanSanipinni'],
+  ['Facebook', 'https://www.facebook.com/GrowWithCharan']
+];

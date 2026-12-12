@@ -32,3 +32,7 @@ The inquiry form prepares a message for the visitor's email or WhatsApp app, or 
 ## Validation
 
 On 23 November 2026, `npm run check` passed locally. A local Vite server returned HTTP 200 for the page, portrait, and a website recording. The browser preview tool was unavailable, so visual browser QA could not be completed in this environment.
+
+## Redesign — 12 December 2026
+
+See the matching section in PROJECT_CONTEXT.md. `npm run check` passed after the redesign. Desktop (1440 px) and mobile (375 px) layouts, the workflow walkthrough, case-study dialogs, the inquiry dialog and the mobile menu were checked in a browser.
