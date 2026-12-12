@@ -4,9 +4,25 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "charan-personal-portfolio-three.vercel.app" }],
-      "destination": "https://charan-sanipinni-portfolio.vercel.app/:path*",
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "charan-personal-portfolio-three.vercel.app"
+        }
+      ],
+      "destination": "https://charan-sanipinni-portfolio.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "charan-personal-portfolio-three.vercel.app"
+        }
+      ],
+      "destination": "https://charan-sanipinni-portfolio.vercel.app/:path+",
       "permanent": true
     }
   ]
